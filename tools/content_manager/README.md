@@ -30,7 +30,7 @@ in a CI/CD pipeline (in GitHub, GitLab, CircleCI, etc) to do the following:
 * Create or update data tables in Google SecOps based on local files
 * Retrieve the latest version of all reference lists from Google SecOps and write them to local files along with their current state/configuration
 * Create or update reference lists in Google SecOps based on local files
-* Manage [rule exclusions](https://cloud.google.com/chronicle/docs/detection/rule-exclusions) in Google SecOps based on a local config file
+* Manage [rule exclusions](https://docs.cloud.google.com/chronicle/docs/investigation/alert-suppression#suppress-rule-exclusions) in Google SecOps based on a local config file
 * Manage [saved searches](https://docs.cloud.google.com/chronicle/docs/investigation/udm-search#search-manager) in Google SecOps based on a local config file
 
 Sample detection rules can be found in the [Google SecOps Detection Rules](https://github.com/chronicle/detection-rules/tree/main) repo.
@@ -607,6 +607,12 @@ Rule exclusion updates include:
 
 Please refer to the example rule exclusions in the `rule_exclusions_config.yaml`
 file to understand the expected format for these files.
+
+Rule exclusion `query` strings support a restricted flat Conjunctive Normal
+Form (CNF) subset rather than full UDM search, as described in the
+[rule exclusion query syntax guide](https://docs.cloud.google.com/chronicle/docs/investigation/rule-exclusion-api#query-syntax-and-field-rules).
+YARA-L functions, reference lists, and data tables are not supported; use
+`CIDR_RANGE` for IP subnet matching.
 
 To create a new rule exclusion, add a new entry to the
 `rule_exclusions_config.yaml` file and execute the update remote rule exclusions

@@ -44,8 +44,17 @@ def create_findings_refinement(
       Reference
       https://cloud.google.com/chronicle/docs/reference/rest/v1alpha/projects.locations.instances.findingsRefinements#FindingsRefinementType
     query: The query for the findings refinement. Works in conjunction with the
-      type field to determine the findings refinement behavior. The syntax of
-      this query is the same as a UDM search string.
+      type field to determine the findings refinement behavior. Uses flat
+      Conjunctive Normal Form (CNF) with basic field comparisons (=, !=, <, <=,
+      >, >=), slash-delimited regex (/.../), nocase, prefix NOT negation, and IP
+      subnet matching via CIDR_RANGE (for example, principal.ip = CIDR_RANGE
+      "10.0.0.0/8"; use prefix NOT rather than != to negate CIDR_RANGE, per the
+      FindingsRefinement REST reference). Unlike full UDM search, YARA-L
+      functions (e.g. net.ip_in_range_cidr()), reference lists (in %list), data
+      tables, and entity graph fields are not supported. See the Rule Exclusion
+      API guide for flat CNF boolean grammar, comparisons, prefix NOT, and field
+      rules:
+      https://docs.cloud.google.com/chronicle/docs/investigation/rule-exclusion-api#query-syntax-and-field-rules
     max_retries (optional): Maximum number of times to retry HTTP request if
       certain response codes are returned. For example: HTTP response status
       code 429 (Too Many Requests)

@@ -44,7 +44,7 @@ rule aws_enable_disable_region {
     $risk_score = max(50)
     $mitre_attack_tactic = "Defense Evasion"
     $mitre_attack_technique = "Unused/Unsupported Cloud Regions"
-    $mitre_attack_technique_id = "T1037"
+    $mitre_attack_technique_id = "T1535"
     $event_count = count_distinct($cloudtrail.metadata.id)
     $network_http_user_agent = $cloudtrail.network.http.user_agent
     $principal_ip = array_distinct($cloudtrail.principal.ip)

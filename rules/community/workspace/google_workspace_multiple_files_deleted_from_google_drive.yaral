@@ -46,7 +46,7 @@ rule google_workspace_multiple_files_deleted_from_google_drive {
     $risk_score = max(75)
     $mitre_attack_tactic = "Impact"
     $mitre_attack_technique = "Data Destruction"
-    $mitre_attack_technique_id = "T1567"
+    $mitre_attack_technique_id = "T1485"
     $event_count = count_distinct($ws.metadata.id)
     $product_event_type = array_distinct($ws.metadata.product_event_type)
     $userid = array_distinct($ws.principal.user.userid)
